@@ -16,9 +16,14 @@ on:
         description: 'Smoke test only: render frames 1-10 of chapter 0 only'
         type: boolean
         default: false
+      assemble_from_run_id:
+        description: 'Assemble only: reuse melonkids-ep-* artifacts from this previous run ID, skip prep and render'
+        required: false
+        default: ''
 
 jobs:
   prep_chapters:
+    if: ${{ inputs.assemble_from_run_id == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
@@ -70,6 +75,7 @@ jobs:
           retention-days: 5
 
   render_chunks:
+    if: ${{ inputs.assemble_from_run_id == '' }}
     needs: prep_chapters
     runs-on: ubuntu-latest
     timeout-minutes: 300
@@ -170,7 +176,7 @@ jobs:
 
   assemble_episode:
     needs: [prep_chapters, render_chunks]
-    if: ${{ !inputs.smoke_test }}
+    if: ${{ !cancelled() && !inputs.smoke_test && (inputs.assemble_from_run_id != '' || (needs.prep_chapters.result == 'success' && needs.render_chunks.result == 'success')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -183,12 +189,23 @@ jobs:
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg
           python3 -m pip install --quiet numpy pillow soundfile imageio-ffmpeg
 
-      - name: Download prepped episode and all 24 frame chunks
+      - name: Download prepped episode and all frame chunks
+        if: ${{ inputs.assemble_from_run_id == '' }}
         uses: actions/download-artifact@v4
         with:
           pattern: melonkids-ep-*
           merge-multiple: true
           path: ${{ inputs.episode_dir }}_stage/
+
+      - name: Download prepped episode and all frame chunks from previous run
+        if: ${{ inputs.assemble_from_run_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          pattern: melonkids-ep-*
+          merge-multiple: true
+          path: ${{ inputs.episode_dir }}_stage/
+          run-id: ${{ inputs.assemble_from_run_id }}
+          github-token: ${{ github.token }}
 
       - name: Master all 6 chapters, concatenate bumpers + chapters, and run episode QA
         run: |

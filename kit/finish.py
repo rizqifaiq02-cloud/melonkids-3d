@@ -251,6 +251,10 @@ def main():
         W, H = 1080, 1920
     else:
         W, H = (1080, 1920) if first_im.height > first_im.width else (1920, 1080)
+    # libx264/yuv420p requires even dimensions; rendered frames can be odd
+    # (e.g. 1286x723 at 720p), so round up to the nearest even size.
+    W += W % 2
+    H += H % 2
 
     timing = json.load(open(os.path.join(story, "timing.json"), encoding="utf-8"))
     phrases = [] if "--no-captions" in argv else build_karaoke_phrases(timing, is_portrait=(H > W))

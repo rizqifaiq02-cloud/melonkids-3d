@@ -261,6 +261,9 @@ def main():
         sys.exit("No rendered chapters found to concatenate")
 
     W, H = resolved[0][4], resolved[0][5]
+    # libx264/yuv420p requires even dimensions for the bumper encodes.
+    W += W % 2
+    H += H % 2
     bump_dir = os.path.join(ep_dir, "_bumpers")
     os.makedirs(bump_dir, exist_ok=True)
 
