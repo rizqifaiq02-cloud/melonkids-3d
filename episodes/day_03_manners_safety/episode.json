@@ -1,0 +1,58 @@
+{
+  "aspect": "16:9",
+  "bumper_sec": 3.0,
+  "chapters": [
+    {
+      "bars": 80,
+      "bpm": 114,
+      "id": "seg_01_tiga_kata_ajaib",
+      "set": "set_playroom",
+      "style": "sunny_bounce",
+      "title": "Tolong, Terima Kasih, dan Maaf"
+    },
+    {
+      "bars": 82,
+      "bpm": 116,
+      "id": "seg_02_berbagi_mainan",
+      "set": "set_classroom",
+      "style": "happy_clap",
+      "title": "Indahnya Berbagi dan Bergantian Mainan"
+    },
+    {
+      "bars": 80,
+      "bpm": 114,
+      "id": "seg_03_aman_di_jalan",
+      "set": "set_school_bus",
+      "style": "wheels_bus",
+      "title": "Lampu Merah Berhenti, Hijau Jalan Aman"
+    },
+    {
+      "bars": 82,
+      "bpm": 116,
+      "id": "seg_04_aman_di_taman",
+      "set": "set_playground",
+      "style": "sunny_bounce",
+      "title": "Bermain Aman di Ayunan dan Perosotan"
+    },
+    {
+      "bars": 76,
+      "bpm": 108,
+      "id": "seg_05_mengenal_emosi",
+      "set": "set_playroom",
+      "style": "twinkle_star",
+      "title": "Senang, Sedih, dan Napas Tenang Bersama"
+    },
+    {
+      "bars": 84,
+      "bpm": 118,
+      "id": "seg_06_beres_mainan",
+      "set": "set_playroom",
+      "style": "morning_brush",
+      "title": "Ayo Beres-Beres Mainan Sebelum Sore"
+    }
+  ],
+  "day": 3,
+  "lang": "id",
+  "subtitle": "Kompilasi Lagu Karakter & Keselamatan Anak: Tiga Kata Ajaib, Berbagi Mainan, Aman Menyeberang, Aturan Taman Bermain, Mengenal Emosi, dan Beres-Beres",
+  "title": "Anak Pintar Sopan Santun dan Bermain Aman"
+}

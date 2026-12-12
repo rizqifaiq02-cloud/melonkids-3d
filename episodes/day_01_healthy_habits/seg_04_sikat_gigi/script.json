@@ -1,0 +1,187 @@
+{
+  "title": "Brush Your Teeth Morning and Night",
+  "lang": "en",
+  "voice": "af_heart+af_bella",
+  "speed": 1.02,
+  "lines": [
+    {
+      "bar": 5,
+      "bars": 2,
+      "text": "Morning time, brush, brush, brush",
+      "who": "mama"
+    },
+    {
+      "bar": 7,
+      "bars": 2,
+      "text": "Toothpaste swirl, do not rush",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 9,
+      "bars": 2,
+      "text": "Up and down, round and round",
+      "who": "lala"
+    },
+    {
+      "bar": 11,
+      "bars": 2,
+      "text": "Front and back, all around",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 13,
+      "bars": 2,
+      "text": "Tiny circles, gentle, slow",
+      "who": "mama"
+    },
+    {
+      "bar": 15,
+      "bars": 2,
+      "text": "Watch my shiny teeth glow",
+      "who": "all"
+    },
+    {
+      "bar": 21,
+      "bars": 2,
+      "text": "Brush, brush, brush your teeth",
+      "who": "all"
+    },
+    {
+      "bar": 23,
+      "bars": 2,
+      "text": "Morning, night, before you sleep",
+      "who": "all"
+    },
+    {
+      "bar": 25,
+      "bars": 2,
+      "text": "Brush, brush, two minutes long",
+      "who": "all"
+    },
+    {
+      "bar": 27,
+      "bars": 2,
+      "text": "Sing the happy brushing song",
+      "who": "all"
+    },
+    {
+      "bar": 29,
+      "bars": 2,
+      "text": "Shiny teeth and fresh breath too",
+      "who": "all"
+    },
+    {
+      "bar": 31,
+      "bars": 2,
+      "text": "A happy smile for me and you",
+      "who": "all"
+    },
+    {
+      "bar": 37,
+      "bars": 2,
+      "text": "When do we brush our teeth?",
+      "who": "mama"
+    },
+    {
+      "bar": 41,
+      "bars": 2,
+      "text": "Morning and night, brush, brush, brush!",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 43,
+      "bars": 2,
+      "text": "Sparkling smile, hooray, hooray!",
+      "who": "all"
+    },
+    {
+      "bar": 45,
+      "bars": 2,
+      "text": "Brush the top and brush below",
+      "who": "all"
+    },
+    {
+      "bar": 47,
+      "bars": 2,
+      "text": "Brush the sides, to and fro",
+      "who": "mama"
+    },
+    {
+      "bar": 49,
+      "bars": 2,
+      "text": "Spit the bubbles, rinse, rinse, rinse",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 51,
+      "bars": 2,
+      "text": "Clean teeth sparkle, just like this",
+      "who": "lala"
+    },
+    {
+      "bar": 53,
+      "bars": 2,
+      "text": "Nighttime brushing, one more time",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 55,
+      "bars": 2,
+      "text": "Sleep with teeth that shine, shine, shine",
+      "who": "mama"
+    },
+    {
+      "bar": 61,
+      "bars": 2,
+      "text": "Brush, brush, brush your teeth",
+      "who": "all"
+    },
+    {
+      "bar": 63,
+      "bars": 2,
+      "text": "Morning, night, before you sleep",
+      "who": "all"
+    },
+    {
+      "bar": 65,
+      "bars": 2,
+      "text": "Brush, brush, two minutes long",
+      "who": "all"
+    },
+    {
+      "bar": 67,
+      "bars": 2,
+      "text": "Sing the happy brushing song",
+      "who": "all"
+    },
+    {
+      "bar": 69,
+      "bars": 2,
+      "text": "Shiny teeth and fresh breath too",
+      "who": "all"
+    },
+    {
+      "bar": 71,
+      "bars": 2,
+      "text": "A happy smile for me and you",
+      "who": "all"
+    },
+    {
+      "bar": 77,
+      "bars": 2,
+      "text": "Teeth are clean and bright today",
+      "who": "all"
+    },
+    {
+      "bar": 79,
+      "bars": 2,
+      "text": "Smile, smile, hip hooray",
+      "who": "all"
+    }
+  ]
+}

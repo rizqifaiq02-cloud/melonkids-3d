@@ -1,0 +1,187 @@
+{
+  "title": "Rainbow Plate of Veggies and Fruit",
+  "lang": "en",
+  "voice": "af_heart+af_bella",
+  "speed": 1.02,
+  "lines": [
+    {
+      "bar": 5,
+      "bars": 2,
+      "text": "Look at my plate, colors bright",
+      "who": "mama"
+    },
+    {
+      "bar": 7,
+      "bars": 2,
+      "text": "Red tomato, what a sight",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 9,
+      "bars": 2,
+      "text": "Orange carrot, crunch, crunch, crunch",
+      "who": "lala"
+    },
+    {
+      "bar": 11,
+      "bars": 2,
+      "text": "Green broccoli for my lunch",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 13,
+      "bars": 2,
+      "text": "Yellow banana, peel, peel, peel",
+      "who": "papa"
+    },
+    {
+      "bar": 15,
+      "bars": 2,
+      "text": "Yummy food helps me grow",
+      "who": "all"
+    },
+    {
+      "bar": 21,
+      "bars": 2,
+      "text": "Eat your veggies, eat your fruit",
+      "who": "all"
+    },
+    {
+      "bar": 23,
+      "bars": 2,
+      "text": "Yummy colors, tasty too",
+      "who": "all"
+    },
+    {
+      "bar": 25,
+      "bars": 2,
+      "text": "Red and green and orange bright",
+      "who": "all"
+    },
+    {
+      "bar": 27,
+      "bars": 2,
+      "text": "Every color, every bite",
+      "who": "all"
+    },
+    {
+      "bar": 29,
+      "bars": 2,
+      "text": "Strong and happy, here we go",
+      "who": "all"
+    },
+    {
+      "bar": 31,
+      "bars": 2,
+      "text": "Healthy food helps me grow",
+      "who": "all"
+    },
+    {
+      "bar": 37,
+      "bars": 2,
+      "text": "What color is the carrot?",
+      "who": "mama"
+    },
+    {
+      "bar": 41,
+      "bars": 2,
+      "text": "Orange carrot, crunch, crunch, crunch!",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 43,
+      "bars": 2,
+      "text": "Yummy answer, great job, friend!",
+      "who": "all"
+    },
+    {
+      "bar": 45,
+      "bars": 2,
+      "text": "Apple red and shiny bright",
+      "who": "all"
+    },
+    {
+      "bar": 47,
+      "bars": 2,
+      "text": "Grapes are purple, sweet delight",
+      "who": "papa"
+    },
+    {
+      "bar": 49,
+      "bars": 2,
+      "text": "Cucumber green, cool and crisp",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 51,
+      "bars": 2,
+      "text": "Strawberries sweet, one small bite",
+      "who": "lala"
+    },
+    {
+      "bar": 53,
+      "bars": 2,
+      "text": "Corn is yellow, pop, pop, pop",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 55,
+      "bars": 2,
+      "text": "Healthy eating, do not stop",
+      "who": "mama"
+    },
+    {
+      "bar": 61,
+      "bars": 2,
+      "text": "Eat your veggies, eat your fruit",
+      "who": "all"
+    },
+    {
+      "bar": 63,
+      "bars": 2,
+      "text": "Yummy colors, tasty too",
+      "who": "all"
+    },
+    {
+      "bar": 65,
+      "bars": 2,
+      "text": "Red and green and orange bright",
+      "who": "all"
+    },
+    {
+      "bar": 67,
+      "bars": 2,
+      "text": "Every color, every bite",
+      "who": "all"
+    },
+    {
+      "bar": 69,
+      "bars": 2,
+      "text": "Strong and happy, here we go",
+      "who": "all"
+    },
+    {
+      "bar": 71,
+      "bars": 2,
+      "text": "Healthy food helps me grow",
+      "who": "all"
+    },
+    {
+      "bar": 77,
+      "bars": 2,
+      "text": "Rainbow plate is all done",
+      "who": "all"
+    },
+    {
+      "bar": 79,
+      "bars": 2,
+      "text": "Healthy eating is so fun",
+      "who": "all"
+    }
+  ]
+}

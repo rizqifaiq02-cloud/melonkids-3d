@@ -1,0 +1,223 @@
+name: Render Daily 15-20 Min MelonKids Episode
+
+# Renders all 6 chapters of a 15-20 minute daily MelonKids-3D episode in parallel
+# on GitHub Actions (6 chapters x 4 chunks = 24 matrix jobs), finishes each chapter
+# with candy grade + karaoke captions, stitches them with animated 3s bumpers via
+# kit/concat.py, validates with kit/check.py --episode, and uploads episode_final.mp4.
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_dir:
+        description: 'Episode directory relative to repo root (e.g. episodes/day_01_healthy_habits)'
+        required: true
+        default: 'episodes/day_01_healthy_habits'
+      smoke_test:
+        description: 'Smoke test only: render frames 1-10 of chapter 0 only'
+        type: boolean
+        default: false
+
+jobs:
+  prep_chapters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      chapters_json: ${{ steps.prep.outputs.chapters_json }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Python deps, ffmpeg, and espeak-ng
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg espeak-ng libsndfile1
+          python3 -m pip install --quiet numpy pillow soundfile kokoro-onnx faster-whisper imageio-ffmpeg
+
+      - name: Prep all 6 chapters (cast, nursery music, bar-locked voice)
+        id: prep
+        run: |
+          python3 kit/setup.py --no-blender
+          EP="${{ inputs.episode_dir }}"
+          python3 - "$EP" <<'PY'
+          import json, os, shutil, subprocess, sys
+          ep_dir = sys.argv[1]
+          ep = json.load(open(os.path.join(ep_dir, "episode.json"), encoding="utf-8"))
+          shared_cast = os.path.join("episodes", "shared_cast.json")
+          chapters_meta = []
+          for idx, ch in enumerate(ep["chapters"]):
+              ch_dir = os.path.join(ep_dir, ch["id"])
+              if not os.path.exists(os.path.join(ch_dir, "cast.json")) and os.path.exists(shared_cast):
+                  shutil.copyfile(shared_cast, os.path.join(ch_dir, "cast.json"))
+              subprocess.run(["python3", "kit/cast.py", ch_dir], check=True)
+              subprocess.run(["python3", "kit/music.py", ch_dir], check=True)
+              if not os.path.exists(os.path.join(ch_dir, "voice.wav")) or not os.path.exists(os.path.join(ch_dir, "timing.json")):
+                  subprocess.run(["python3", "kit/voice.py", ch_dir], check=True)
+              beats = json.load(open(os.path.join(ch_dir, "beats.json"), encoding="utf-8"))
+              timing = json.load(open(os.path.join(ch_dir, "timing.json"), encoding="utf-8"))
+              dur = max(float(beats["duration"]), float(timing["video_end"]))
+              total_frames = max(60, int(round(dur * 30.0)))
+              chapters_meta.append({"idx": idx, "id": ch["id"], "total_frames": total_frames})
+          with open(os.path.join(ep_dir, "_render_plan.json"), "w", encoding="utf-8") as f:
+              json.dump(chapters_meta, f, indent=2)
+          print("Prepped chapters:", chapters_meta)
+          PY
+
+      - name: Upload prepped episode assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: melonkids-ep-prepped
+          path: ${{ inputs.episode_dir }}/
+          retention-days: 5
+
+  render_chunks:
+    needs: prep_chapters
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        chapter: [0, 1, 2, 3, 4, 5]
+        chunk: [0, 1, 2, 3]
+
+    steps:
+      - name: Skip non-zero jobs in smoke test
+        if: ${{ inputs.smoke_test && (matrix.chapter != 0 || matrix.chunk != 0) }}
+        run: echo "Smoke test active; skipping chapter ${{ matrix.chapter }} chunk ${{ matrix.chunk }}"
+
+      - name: Checkout
+        if: ${{ !inputs.smoke_test || (matrix.chapter == 0 && matrix.chunk == 0) }}
+        uses: actions/checkout@v4
+
+      - name: Download prepped episode
+        if: ${{ !inputs.smoke_test || (matrix.chapter == 0 && matrix.chunk == 0) }}
+        uses: actions/download-artifact@v4
+        with:
+          name: melonkids-ep-prepped
+          path: ${{ inputs.episode_dir }}/
+
+      - name: Install Mesa GL libraries for headless EEVEE
+        if: ${{ !inputs.smoke_test || (matrix.chapter == 0 && matrix.chunk == 0) }}
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+            libgl1 libegl1 libglx-mesa0 libgl1-mesa-dri mesa-vulkan-drivers \
+            libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libxxf86vm1
+
+      - name: Configure 8 GB swap safely
+        if: ${{ !inputs.smoke_test || (matrix.chapter == 0 && matrix.chunk == 0) }}
+        run: |
+          sudo swapoff -a || true
+          sudo rm -f /swapfile || true
+          if [ -e /swapfile ]; then SWAPFILE=/swapfile2; else SWAPFILE=/swapfile; fi
+          sudo fallocate -l 8G "$SWAPFILE" || sudo dd if=/dev/zero of="$SWAPFILE" bs=1M count=8192
+          sudo chmod 600 "$SWAPFILE"
+          sudo mkswap "$SWAPFILE"
+          sudo swapon "$SWAPFILE"
+
+      - name: Download portable Blender 4.5.3
+        if: ${{ !inputs.smoke_test || (matrix.chapter == 0 && matrix.chunk == 0) }}
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          for URL in             https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz             https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz             https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz; do
+            curl -L --fail -o blender.tar.xz "$URL" || true
+            SIZE=$(stat -c%s blender.tar.xz 2>/dev/null || echo 0)
+            if [ "$SIZE" -gt 100000000 ]; then break; fi
+            sleep 5
+          done
+          test $(stat -c%s blender.tar.xz) -gt 100000000
+          tar -xf blender.tar.xz
+          ./blender-4.5.3-linux-x64/blender --version
+
+      - name: Render chapter ${{ matrix.chapter }} chunk ${{ matrix.chunk }}
+        if: ${{ !inputs.smoke_test || (matrix.chapter == 0 && matrix.chunk == 0) }}
+        run: |
+          EP="${{ inputs.episode_dir }}"
+          read -r CH_ID START END <<< $(python3 - "$EP" "${{ matrix.chapter }}" "${{ matrix.chunk }}" "${{ inputs.smoke_test }}" <<'PY'
+          import json, os, sys
+          ep_dir, ch_i, ck_i, smoke = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4] == "true"
+          plan = json.load(open(os.path.join(ep_dir, "_render_plan.json"), encoding="utf-8"))
+          if ch_i >= len(plan):
+              print("NONE 0 0")
+              sys.exit(0)
+          item = plan[ch_i]
+          tot = item["total_frames"]
+          per = (tot + 3) // 4
+          st = ck_i * per + 1
+          en = min(tot, (ck_i + 1) * per)
+          if smoke:
+              st, en = 1, 10
+          print(f"{item['id']} {st} {en}")
+          PY
+          )
+          if [ "$CH_ID" = "NONE" ] || [ "$START" -gt "$END" ]; then
+            echo "Nothing to render for this slot"
+            exit 0
+          fi
+          echo "Rendering $EP/$CH_ID frames $START-$END"
+          "$GITHUB_WORKSPACE/blender-4.5.3-linux-x64/blender" -b --factory-startup \
+            --python kit/render.py -- "$EP/$CH_ID" --frames "$START-$END"
+          find "$EP/$CH_ID/frames" -name '*.jpg' -size 0 | tee empty.txt
+          test ! -s empty.txt
+
+      - name: Upload chapter frame chunk
+        if: ${{ !inputs.smoke_test || (matrix.chapter == 0 && matrix.chunk == 0) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: melonkids-ep-ch${{ matrix.chapter }}-ck${{ matrix.chunk }}
+          path: ${{ inputs.episode_dir }}/
+          retention-days: 5
+
+  assemble_episode:
+    needs: [prep_chapters, render_chunks]
+    if: ${{ !inputs.smoke_test }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg and Python deps
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg
+          python3 -m pip install --quiet numpy pillow soundfile imageio-ffmpeg
+
+      - name: Download prepped episode and all 24 frame chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: melonkids-ep-*
+          merge-multiple: true
+          path: ${{ inputs.episode_dir }}_stage/
+
+      - name: Master all 6 chapters, concatenate bumpers + chapters, and run episode QA
+        run: |
+          EP="${{ inputs.episode_dir }}"
+          cp -rn "${EP}_stage/"* "$EP/" || true
+          if [ -d "${EP}_stage/${EP}" ]; then
+            cp -rf "${EP}_stage/${EP}/"* "$EP/"
+          fi
+          python3 kit/setup.py --lite
+          python3 - "$EP" <<'PY'
+          import json, os, subprocess, sys
+          ep_dir = sys.argv[1]
+          ep = json.load(open(os.path.join(ep_dir, "episode.json"), encoding="utf-8"))
+          for ch in ep["chapters"]:
+              ch_dir = os.path.join(ep_dir, ch["id"])
+              subprocess.run(["python3", "kit/finish.py", ch_dir], check=True)
+              subprocess.run(["python3", "kit/check.py", ch_dir], check=True)
+          PY
+          python3 kit/concat.py "$EP"
+          python3 kit/check.py "$EP" episode_final.mp4 check --episode
+          python3 kit/rater/rate_prep.py "$EP" episode_final.mp4
+
+      - name: Upload 15-20 min finished episode and YouTube metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: melonkids-daily-episode
+          path: |
+            ${{ inputs.episode_dir }}/episode_final.mp4
+            ${{ inputs.episode_dir }}/episode_manifest.json
+            ${{ inputs.episode_dir }}/youtube_metadata.md
+            ${{ inputs.episode_dir }}/check/
+            ${{ inputs.episode_dir }}/rate/
+          retention-days: 14

@@ -1,0 +1,53 @@
+{
+  "animals": {
+    "kwek": {
+      "accent": "#FF8A2B",
+      "color": "#FFD426",
+      "species": "duckling"
+    }
+  },
+  "chars": {
+    "bibi": {
+      "archetype": "toddler",
+      "blush": "#FF9AA2",
+      "eyes": "#2B6CB0",
+      "hair": "jj_curl",
+      "hair_color": "#5C3A21",
+      "motif": "star",
+      "outfit": "#2997FF",
+      "outfit_kind": "onesie",
+      "pants": "#2997FF",
+      "shoes": "#FFFFFF",
+      "skin": "#FFD6B8",
+      "trim": "#FFE135"
+    },
+    "lala": {
+      "archetype": "kid",
+      "blush": "#FF9AA2",
+      "eyes": "#2F855A",
+      "hair": "pigtails",
+      "hair_color": "#3B2314",
+      "motif": "none",
+      "outfit": "#FF4B6E",
+      "outfit_kind": "striped_tee",
+      "pants": "#4C6EF5",
+      "shoes": "#FF4B6E",
+      "skin": "#FFD2B2",
+      "trim": "#FFFFFF"
+    },
+    "mama": {
+      "archetype": "adult",
+      "blush": "#FFA8B0",
+      "eyes": "#4A5568",
+      "hair": "mom_bun",
+      "hair_color": "#4A2E1B",
+      "motif": "none",
+      "outfit": "#30D158",
+      "outfit_kind": "cardigan",
+      "pants": "#3B5BDB",
+      "shoes": "#FFFFFF",
+      "skin": "#FFD4B5",
+      "trim": "#FFF5D6"
+    }
+  }
+}

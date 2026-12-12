@@ -1,0 +1,58 @@
+{
+  "aspect": "16:9",
+  "bumper_sec": 3.0,
+  "chapters": [
+    {
+      "bars": 84,
+      "bpm": 118,
+      "id": "seg_01_bus_sekolah",
+      "set": "set_school_bus",
+      "style": "wheels_bus",
+      "title": "Roda Bus Sekolah Kuning Berputar"
+    },
+    {
+      "bars": 80,
+      "bpm": 112,
+      "id": "seg_02_huruf_abcde",
+      "set": "set_classroom",
+      "style": "twinkle_star",
+      "title": "Menyusun Balok Huruf A B C D E"
+    },
+    {
+      "bars": 82,
+      "bpm": 116,
+      "id": "seg_03_berhitung_1_10",
+      "set": "set_playground",
+      "style": "sunny_bounce",
+      "title": "Ayo Berhitung 1 Sampai 10 di Taman"
+    },
+    {
+      "bars": 80,
+      "bpm": 114,
+      "id": "seg_04_warna_pelangi",
+      "set": "set_playroom",
+      "style": "happy_clap",
+      "title": "Berburu Warna Pelangi di Ruang Bermain"
+    },
+    {
+      "bars": 80,
+      "bpm": 114,
+      "id": "seg_05_mengenal_bentuk",
+      "set": "set_classroom",
+      "style": "sunny_bounce",
+      "title": "Kotak, Lingkaran, dan Bintang Bersinar"
+    },
+    {
+      "bars": 84,
+      "bpm": 118,
+      "id": "seg_06_suara_hewan",
+      "set": "set_playground",
+      "style": "animal_dance",
+      "title": "Suara dan Gerak Hewan Sahabat Kita"
+    }
+  ],
+  "day": 2,
+  "lang": "id",
+  "subtitle": "Kompilasi Lagu Edukasi Anak Prasekolah: Bus Sekolah Kuning, Huruf ABCDE, Berhitung 1 sampai 10, Pelangi Warna, Bentuk Ajaib, dan Suara Hewan",
+  "title": "Petualangan Belajar ABC, 123, Warna dan Bentuk"
+}

@@ -1,0 +1,83 @@
+{
+  "aspect": "16:9",
+  "bars": 20,
+  "beats_per_bar": 4,
+  "bpm": 116,
+  "key": "C",
+  "sections": [
+    {
+      "bars": 2,
+      "energy": 0.8,
+      "name": "intro",
+      "start_bar": 1
+    },
+    {
+      "bars": 6,
+      "energy": 0.88,
+      "name": "verse1",
+      "start_bar": 3
+    },
+    {
+      "bars": 6,
+      "energy": 1.0,
+      "name": "chorus",
+      "start_bar": 9
+    },
+    {
+      "bars": 4,
+      "energy": 0.92,
+      "name": "verse2",
+      "start_bar": 15
+    },
+    {
+      "bars": 2,
+      "energy": 0.85,
+      "name": "outro",
+      "start_bar": 19
+    }
+  ],
+  "sfx": [
+    {
+      "bar": 1,
+      "beat": 1.0,
+      "kind": "sparkle"
+    },
+    {
+      "bar": 2,
+      "beat": 3.0,
+      "kind": "quack"
+    },
+    {
+      "bar": 5,
+      "beat": 1.0,
+      "kind": "bubble_pop"
+    },
+    {
+      "bar": 7,
+      "beat": 3.0,
+      "kind": "bubble_pop"
+    },
+    {
+      "bar": 9,
+      "beat": 1.0,
+      "kind": "cheer_chime"
+    },
+    {
+      "bar": 13,
+      "beat": 3.0,
+      "kind": "giggle_pop"
+    },
+    {
+      "bar": 17,
+      "beat": 3.0,
+      "kind": "boing"
+    },
+    {
+      "bar": 19,
+      "beat": 1.0,
+      "kind": "sparkle"
+    }
+  ],
+  "style": "morning_brush",
+  "title": "Happy Morning Brush and Play"
+}

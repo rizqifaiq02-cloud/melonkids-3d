@@ -1,0 +1,191 @@
+name: Render MelonKids-3D Episode (Blender EEVEE Parallel)
+
+# Renders a MelonKids-3D episode across 15 parallel Ubuntu matrix jobs using
+# headless Blender 4.5.3 EEVEE + Mesa llvmpipe, then masters audio (-14 LUFS),
+# applies candy-clean pastel grading + bouncing-ball sing-along karaoke captions,
+# runs check.py + rate_prep.py, and uploads the finished MP4 & QA sheets.
+#
+# Built specifically for Muse AI workflows where stills are approved first on the
+# VM and full 30fps HD animation renders run in parallel on GitHub Actions.
+
+on:
+  workflow_dispatch:
+    inputs:
+      story_dir:
+        description: 'Story directory relative to repo root'
+        required: true
+        default: 'examples/happy_morning'
+      total_frames:
+        description: 'Total frames to render across 15 parallel jobs (e.g. 1260 for ~42s @ 30fps)'
+        required: true
+        default: '1260'
+      smoke_test:
+        description: 'Smoke test only: render frames 1-10 on job 0 to verify scene before full 15-job run'
+        type: boolean
+        default: false
+
+jobs:
+  prep_audio_cast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Python deps, ffmpeg, and espeak-ng
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg espeak-ng libsndfile1
+          python3 -m pip install --quiet numpy pillow soundfile kokoro-onnx faster-whisper imageio-ffmpeg
+
+      - name: Setup kit and build cast, nursery music, and vocals
+        run: |
+          python3 kit/setup.py --no-blender
+          STORY="${{ inputs.story_dir }}"
+          python3 kit/cast.py "$STORY"
+          python3 kit/music.py "$STORY"
+          if [ ! -f "$STORY/voice.wav" ] || [ ! -f "$STORY/timing.json" ]; then
+            python3 kit/voice.py "$STORY"
+          fi
+          ls -lh "$STORY" "$STORY/cast"
+
+      - name: Upload prepped story assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: melonkids-prepped-story
+          path: ${{ inputs.story_dir }}/
+          retention-days: 5
+
+  render:
+    needs: prep_audio_cast
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+
+    steps:
+      - name: Skip jobs 1-14 during smoke test
+        if: ${{ inputs.smoke_test && matrix.job != 0 }}
+        run: echo "Smoke test active; skipping chunk ${{ matrix.job }}"
+
+      - name: Checkout
+        if: ${{ !inputs.smoke_test || matrix.job == 0 }}
+        uses: actions/checkout@v4
+
+      - name: Download prepped story assets
+        if: ${{ !inputs.smoke_test || matrix.job == 0 }}
+        uses: actions/download-artifact@v4
+        with:
+          name: melonkids-prepped-story
+          path: ${{ inputs.story_dir }}/
+
+      - name: Install Mesa GL libraries for headless EEVEE
+        if: ${{ !inputs.smoke_test || matrix.job == 0 }}
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+            libgl1 libegl1 libglx-mesa0 libgl1-mesa-dri mesa-vulkan-drivers \
+            libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libxxf86vm1
+
+      - name: Configure 8 GB swap safely
+        if: ${{ !inputs.smoke_test || matrix.job == 0 }}
+        run: |
+          sudo swapoff -a || true
+          sudo rm -f /swapfile || true
+          if [ -e /swapfile ]; then SWAPFILE=/swapfile2; else SWAPFILE=/swapfile; fi
+          sudo fallocate -l 8G "$SWAPFILE" || sudo dd if=/dev/zero of="$SWAPFILE" bs=1M count=8192
+          sudo chmod 600 "$SWAPFILE"
+          sudo mkswap "$SWAPFILE"
+          sudo swapon "$SWAPFILE"
+          free -h
+
+      - name: Download portable Blender 4.5.3 with tarball size verification
+        if: ${{ !inputs.smoke_test || matrix.job == 0 }}
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          for i in 1 2 3; do
+            curl -L -o blender.tar.xz https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz
+            SIZE=$(stat -c%s blender.tar.xz)
+            echo "Attempt $i: $SIZE bytes"
+            if [ "$SIZE" -gt 100000000 ]; then break; fi
+            sleep 10
+          done
+          test $(stat -c%s blender.tar.xz) -gt 100000000
+          tar -xf blender.tar.xz
+          ./blender-4.5.3-linux-x64/blender --version
+
+      - name: Render frame chunk ${{ matrix.job }}
+        if: ${{ !inputs.smoke_test || matrix.job == 0 }}
+        run: |
+          TOTAL=${{ inputs.total_frames }}
+          CHUNK=$(( (TOTAL + 14) / 15 ))
+          START=$(( ${{ matrix.job }} * CHUNK + 1 ))
+          END=$(( (${{ matrix.job }} + 1) * CHUNK ))
+          if [ "$END" -gt "$TOTAL" ]; then END=$TOTAL; fi
+          if [ "${{ inputs.smoke_test }}" = "true" ]; then START=1; END=10; fi
+          echo "Rendering frames $START-$END for ${{ inputs.story_dir }}"
+          "$GITHUB_WORKSPACE/blender-4.5.3-linux-x64/blender" -b --factory-startup \
+            --python kit/render.py -- "${{ inputs.story_dir }}" --frames "$START-$END"
+          find "${{ inputs.story_dir }}/frames" -name '*.jpg' -size 0 | tee empty.txt
+          test ! -s empty.txt
+
+      - name: Upload rendered chunk
+        if: ${{ !inputs.smoke_test || matrix.job == 0 }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: melonkids-frames-${{ matrix.job }}
+          path: |
+            ${{ inputs.story_dir }}/frames/
+            ${{ inputs.story_dir }}/edit.json
+          retention-days: 5
+
+  finish:
+    needs: [prep_audio_cast, render]
+    if: ${{ !inputs.smoke_test }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg and Python deps
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg
+          python3 -m pip install --quiet numpy pillow soundfile imageio-ffmpeg
+
+      - name: Download prepped story and all 15 frame chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: melonkids-*
+          merge-multiple: true
+          path: ${{ inputs.story_dir }}_merged/
+
+      - name: Assemble frames, master karaoke MP4, and run QA checks
+        run: |
+          STORY="${{ inputs.story_dir }}"
+          mkdir -p "$STORY/frames"
+          cp -rn "${STORY}_merged/"* "$STORY/" || true
+          if [ -d "${STORY}_merged/${STORY}/frames" ]; then
+            cp -f "${STORY}_merged/${STORY}/frames/"*.jpg "$STORY/frames/"
+            cp -f "${STORY}_merged/${STORY}/edit.json" "$STORY/edit.json" || true
+          fi
+          echo "Total merged frames: $(ls "$STORY/frames/"*.jpg | wc -l)"
+          python3 kit/setup.py --lite
+          python3 kit/finish.py "$STORY"
+          python3 kit/check.py "$STORY"
+          python3 kit/rater/rate_prep.py "$STORY"
+
+      - name: Upload finished episode and QA sheets
+        uses: actions/upload-artifact@v4
+        with:
+          name: melonkids-final-video
+          path: |
+            ${{ inputs.story_dir }}/final.mp4
+            ${{ inputs.story_dir }}/captions.json
+            ${{ inputs.story_dir }}/cast/lineup.jpg
+            ${{ inputs.story_dir }}/check/
+            ${{ inputs.story_dir }}/rate/
+          retention-days: 14

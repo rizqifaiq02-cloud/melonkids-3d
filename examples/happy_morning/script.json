@@ -1,0 +1,59 @@
+{
+  "lang": "en",
+  "lines": [
+    {
+      "bar": 3,
+      "bars": 2,
+      "text": "Good morning Bibi, look at the sun!",
+      "who": "mama"
+    },
+    {
+      "bar": 5,
+      "bars": 2,
+      "text": "Time to brush teeth, morning is fun!",
+      "voice": "af_nicole",
+      "who": "bibi"
+    },
+    {
+      "bar": 7,
+      "bars": 2,
+      "text": "Brush up and down, round and round!",
+      "voice": "af_bella",
+      "who": "lala"
+    },
+    {
+      "bar": 9,
+      "bars": 2,
+      "text": "Brush, brush, happy teeth, shiny and clean!",
+      "who": "all"
+    },
+    {
+      "bar": 11,
+      "bars": 2,
+      "text": "Biggest bright smile that you ever have seen!",
+      "who": "all"
+    },
+    {
+      "bar": 13,
+      "bars": 2,
+      "text": "Pop go the bubbles, hooray hooray!",
+      "voice": "af_nicole",
+      "who": "bibi"
+    },
+    {
+      "bar": 15,
+      "bars": 2,
+      "text": "Now let us run to the park and play!",
+      "who": "mama"
+    },
+    {
+      "bar": 17,
+      "bars": 2,
+      "text": "Jump in the sunshine, happy all day!",
+      "who": "all"
+    }
+  ],
+  "speed": 1.02,
+  "title": "Happy Morning Brush and Play",
+  "voice": "af_heart+af_bella"
+}

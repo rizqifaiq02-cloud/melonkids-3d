@@ -1,0 +1,187 @@
+{
+  "title": "Wash Your Hands with Bibi",
+  "lang": "en",
+  "voice": "af_heart+af_bella",
+  "speed": 1.02,
+  "lines": [
+    {
+      "bar": 5,
+      "bars": 2,
+      "text": "Turn the water, splash, splash, splash",
+      "who": "mama"
+    },
+    {
+      "bar": 7,
+      "bars": 2,
+      "text": "Soap on hands, make bubbles fast",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 9,
+      "bars": 2,
+      "text": "Rub your palms, round and round",
+      "who": "mama"
+    },
+    {
+      "bar": 11,
+      "bars": 2,
+      "text": "Rub the backs, up and down",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 13,
+      "bars": 2,
+      "text": "Fingers wiggle, in between",
+      "who": "mama"
+    },
+    {
+      "bar": 15,
+      "bars": 2,
+      "text": "Scrub them gently, nice and clean",
+      "who": "all"
+    },
+    {
+      "bar": 21,
+      "bars": 2,
+      "text": "Wash, wash, wash your hands",
+      "who": "all"
+    },
+    {
+      "bar": 23,
+      "bars": 2,
+      "text": "Bubbles dancing, clap your hands",
+      "who": "all"
+    },
+    {
+      "bar": 25,
+      "bars": 2,
+      "text": "Germs go away, down the drain",
+      "who": "all"
+    },
+    {
+      "bar": 27,
+      "bars": 2,
+      "text": "Clean hands, hooray again",
+      "who": "all"
+    },
+    {
+      "bar": 29,
+      "bars": 2,
+      "text": "Wash, wash, sing this song",
+      "who": "all"
+    },
+    {
+      "bar": 31,
+      "bars": 2,
+      "text": "Twenty seconds, all day long",
+      "who": "all"
+    },
+    {
+      "bar": 37,
+      "bars": 2,
+      "text": "How long do we wash today?",
+      "who": "mama"
+    },
+    {
+      "bar": 41,
+      "bars": 2,
+      "text": "Twenty seconds, hip hooray!",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 43,
+      "bars": 2,
+      "text": "Super clean hands, way to go!",
+      "who": "all"
+    },
+    {
+      "bar": 45,
+      "bars": 2,
+      "text": "Before we eat, we wash our hands",
+      "who": "all"
+    },
+    {
+      "bar": 47,
+      "bars": 2,
+      "text": "After playing in the sand",
+      "who": "mama"
+    },
+    {
+      "bar": 49,
+      "bars": 2,
+      "text": "After coughing, wash once more",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 51,
+      "bars": 2,
+      "text": "Germs cannot stay anymore",
+      "who": "mama"
+    },
+    {
+      "bar": 53,
+      "bars": 2,
+      "text": "Rinse the soap and dry, dry, dry",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 55,
+      "bars": 2,
+      "text": "Show clean hands up to the sky",
+      "who": "mama"
+    },
+    {
+      "bar": 61,
+      "bars": 2,
+      "text": "Wash, wash, wash your hands",
+      "who": "all"
+    },
+    {
+      "bar": 63,
+      "bars": 2,
+      "text": "Bubbles dancing, clap your hands",
+      "who": "all"
+    },
+    {
+      "bar": 65,
+      "bars": 2,
+      "text": "Germs go away, down the drain",
+      "who": "all"
+    },
+    {
+      "bar": 67,
+      "bars": 2,
+      "text": "Clean hands, hooray again",
+      "who": "all"
+    },
+    {
+      "bar": 69,
+      "bars": 2,
+      "text": "Wash, wash, sing this song",
+      "who": "all"
+    },
+    {
+      "bar": 71,
+      "bars": 2,
+      "text": "Twenty seconds, all day long",
+      "who": "all"
+    },
+    {
+      "bar": 77,
+      "bars": 2,
+      "text": "Clean hands ready, time to play",
+      "who": "all"
+    },
+    {
+      "bar": 79,
+      "bars": 2,
+      "text": "Healthy Bibi every day",
+      "who": "all"
+    }
+  ]
+}

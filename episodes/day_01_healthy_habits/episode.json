@@ -1,0 +1,59 @@
+{
+  "aspect": "16:9",
+  "bumper_sec": 3.0,
+  "chapters": [
+    {
+      "bars": 82,
+      "bpm": 116,
+      "id": "seg_01_senam_pagi",
+      "set": "set_playground",
+      "style": "sunny_bounce",
+      "title": "Senam Pagi Kepala Pundak Lutut Kaki"
+    },
+    {
+      "bars": 84,
+      "bpm": 118,
+      "id": "seg_02_cuci_tangan",
+      "set": "set_bathroom",
+      "style": "happy_clap",
+      "title": "Cuci Tangan Usir Kuman Nakal"
+    },
+    {
+      "bars": 80,
+      "bpm": 114,
+      "id": "seg_03_makan_sayur_buah",
+      "set": "set_kitchen",
+      "style": "sunny_bounce",
+      "title": "Piring Warna-Warni Sayur dan Buah"
+    },
+    {
+      "bars": 82,
+      "bpm": 116,
+      "id": "seg_04_sikat_gigi",
+      "set": "set_bathroom",
+      "style": "morning_brush",
+      "title": "Sikat Gigi Pagi dan Malam Bersinar"
+    },
+    {
+      "bars": 80,
+      "bpm": 112,
+      "id": "seg_05_mandi_gelembung",
+      "set": "set_bathroom",
+      "style": "animal_dance",
+      "title": "Mandi Busa Ceria Bersama Bebek Kwek"
+    },
+    {
+      "bars": 76,
+      "bpm": 106,
+      "id": "seg_06_tidur_nyenyak",
+      "set": "set_playroom",
+      "style": "twinkle_star",
+      "title": "Waktunya Istirahat Agar Tubuh Kuat"
+    }
+  ],
+  "day": 1,
+  "lang": "en",
+  "subtitle": "Kompilasi Lagu Kesehatan Anak: Senam Pagi, Cuci Tangan, Makan Sayur dan Buah, Sikat Gigi, Mandi Gelembung, dan Tidur Nyenyak",
+  "title": "Bibi Sehat dan Bersih Setiap Hari",
+  "voice": "af_heart+af_bella (group) + af_nicole (Bibi)"
+}

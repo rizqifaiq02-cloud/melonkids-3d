@@ -1,0 +1,187 @@
+{
+  "title": "Morning Exercise with Bibi",
+  "lang": "en",
+  "voice": "af_heart+af_bella",
+  "speed": 1.02,
+  "lines": [
+    {
+      "bar": 5,
+      "bars": 2,
+      "text": "Head and shoulders, knees and toes",
+      "who": "mama"
+    },
+    {
+      "bar": 7,
+      "bars": 2,
+      "text": "Touch your head and wiggle your nose",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 9,
+      "bars": 2,
+      "text": "Shoulders up and shoulders down",
+      "who": "lala"
+    },
+    {
+      "bar": 11,
+      "bars": 2,
+      "text": "March in place and turn around",
+      "who": "toto"
+    },
+    {
+      "bar": 13,
+      "bars": 2,
+      "text": "Stretch up high and touch the sky",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 15,
+      "bars": 2,
+      "text": "Wave hello as clouds go by",
+      "who": "all"
+    },
+    {
+      "bar": 21,
+      "bars": 2,
+      "text": "Jump, jump, morning exercise",
+      "who": "all"
+    },
+    {
+      "bar": 23,
+      "bars": 2,
+      "text": "Wiggle, wiggle, feel the sunrise",
+      "who": "all"
+    },
+    {
+      "bar": 25,
+      "bars": 2,
+      "text": "Clap your hands and stomp your feet",
+      "who": "all"
+    },
+    {
+      "bar": 27,
+      "bars": 2,
+      "text": "Move your body to the beat",
+      "who": "all"
+    },
+    {
+      "bar": 29,
+      "bars": 2,
+      "text": "Jump, jump, happy and strong",
+      "who": "all"
+    },
+    {
+      "bar": 31,
+      "bars": 2,
+      "text": "Sing and dance the whole day long",
+      "who": "all"
+    },
+    {
+      "bar": 37,
+      "bars": 2,
+      "text": "Can you touch your toes with me?",
+      "who": "mama"
+    },
+    {
+      "bar": 41,
+      "bars": 2,
+      "text": "Yes, I can, one two three!",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 43,
+      "bars": 2,
+      "text": "Great job, you did it, hooray!",
+      "who": "all"
+    },
+    {
+      "bar": 45,
+      "bars": 2,
+      "text": "Bend your knees and bounce, bounce, bounce",
+      "who": "all"
+    },
+    {
+      "bar": 47,
+      "bars": 2,
+      "text": "Swing your arms from side to side",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 49,
+      "bars": 2,
+      "text": "Open wide, your arms out wide",
+      "who": "toto"
+    },
+    {
+      "bar": 51,
+      "bars": 2,
+      "text": "Run in place, quick, quick, quick",
+      "who": "lala"
+    },
+    {
+      "bar": 53,
+      "bars": 2,
+      "text": "Kick one foot, kick, kick, kick",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 55,
+      "bars": 2,
+      "text": "Shake your hips and spin around",
+      "who": "mama"
+    },
+    {
+      "bar": 61,
+      "bars": 2,
+      "text": "Jump, jump, morning exercise",
+      "who": "all"
+    },
+    {
+      "bar": 63,
+      "bars": 2,
+      "text": "Wiggle, wiggle, feel the sunrise",
+      "who": "all"
+    },
+    {
+      "bar": 65,
+      "bars": 2,
+      "text": "Clap your hands and stomp your feet",
+      "who": "all"
+    },
+    {
+      "bar": 67,
+      "bars": 2,
+      "text": "Move your body to the beat",
+      "who": "all"
+    },
+    {
+      "bar": 69,
+      "bars": 2,
+      "text": "Jump, jump, happy and strong",
+      "who": "all"
+    },
+    {
+      "bar": 71,
+      "bars": 2,
+      "text": "Sing and dance the whole day long",
+      "who": "all"
+    },
+    {
+      "bar": 77,
+      "bars": 2,
+      "text": "Morning exercise is done",
+      "who": "all"
+    },
+    {
+      "bar": 79,
+      "bars": 2,
+      "text": "Healthy bodies, lots of fun",
+      "who": "all"
+    }
+  ]
+}

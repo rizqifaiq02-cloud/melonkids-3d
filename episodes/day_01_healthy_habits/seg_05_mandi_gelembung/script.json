@@ -1,0 +1,187 @@
+{
+  "title": "Bubble Bath with Kwek",
+  "lang": "en",
+  "voice": "af_heart+af_bella",
+  "speed": 1.02,
+  "lines": [
+    {
+      "bar": 5,
+      "bars": 2,
+      "text": "Warm water, splash, splash, splash",
+      "who": "mama"
+    },
+    {
+      "bar": 7,
+      "bars": 2,
+      "text": "Bubbles floating, pop, pop, pop",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 9,
+      "bars": 2,
+      "text": "Wash my arms and wash my toes",
+      "who": "mama"
+    },
+    {
+      "bar": 11,
+      "bars": 2,
+      "text": "Bubble hat upon my nose",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 13,
+      "bars": 2,
+      "text": "Kwek is swimming, quack, quack, quack",
+      "who": "mama"
+    },
+    {
+      "bar": 15,
+      "bars": 2,
+      "text": "Bubbles on his yellow back",
+      "who": "all"
+    },
+    {
+      "bar": 21,
+      "bars": 2,
+      "text": "Bath time, bubble time, hooray",
+      "who": "all"
+    },
+    {
+      "bar": 23,
+      "bars": 2,
+      "text": "Splash and giggle, wash away",
+      "who": "all"
+    },
+    {
+      "bar": 25,
+      "bars": 2,
+      "text": "Bubbles here and bubbles there",
+      "who": "all"
+    },
+    {
+      "bar": 27,
+      "bars": 2,
+      "text": "Bubbles floating in the air",
+      "who": "all"
+    },
+    {
+      "bar": 29,
+      "bars": 2,
+      "text": "Clean and happy, fresh and bright",
+      "who": "all"
+    },
+    {
+      "bar": 31,
+      "bars": 2,
+      "text": "Bath time fun, day or night",
+      "who": "all"
+    },
+    {
+      "bar": 37,
+      "bars": 2,
+      "text": "Who is swimming with me?",
+      "who": "mama"
+    },
+    {
+      "bar": 41,
+      "bars": 2,
+      "text": "Kwek the duckling, quack, quack, quack!",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 43,
+      "bars": 2,
+      "text": "Splash, splash, you found Kwek!",
+      "who": "all"
+    },
+    {
+      "bar": 45,
+      "bars": 2,
+      "text": "Wash my tummy, round and round",
+      "who": "all"
+    },
+    {
+      "bar": 47,
+      "bars": 2,
+      "text": "Wash my feet, up and down",
+      "who": "mama"
+    },
+    {
+      "bar": 49,
+      "bars": 2,
+      "text": "Soap on shoulders, rinse them clean",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 51,
+      "bars": 2,
+      "text": "Shiniest skin you have seen",
+      "who": "mama"
+    },
+    {
+      "bar": 53,
+      "bars": 2,
+      "text": "Towel time, dry, dry, dry",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 55,
+      "bars": 2,
+      "text": "Wave the bubbles goodbye",
+      "who": "mama"
+    },
+    {
+      "bar": 61,
+      "bars": 2,
+      "text": "Bath time, bubble time, hooray",
+      "who": "all"
+    },
+    {
+      "bar": 63,
+      "bars": 2,
+      "text": "Splash and giggle, wash away",
+      "who": "all"
+    },
+    {
+      "bar": 65,
+      "bars": 2,
+      "text": "Bubbles here and bubbles there",
+      "who": "all"
+    },
+    {
+      "bar": 67,
+      "bars": 2,
+      "text": "Bubbles floating in the air",
+      "who": "all"
+    },
+    {
+      "bar": 69,
+      "bars": 2,
+      "text": "Clean and happy, fresh and bright",
+      "who": "all"
+    },
+    {
+      "bar": 71,
+      "bars": 2,
+      "text": "Bath time fun, day or night",
+      "who": "all"
+    },
+    {
+      "bar": 77,
+      "bars": 2,
+      "text": "Bath is done, I am clean",
+      "who": "all"
+    },
+    {
+      "bar": 79,
+      "bars": 2,
+      "text": "Happiest kid you have seen",
+      "who": "all"
+    }
+  ]
+}

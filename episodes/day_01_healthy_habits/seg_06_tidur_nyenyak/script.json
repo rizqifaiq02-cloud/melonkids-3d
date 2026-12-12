@@ -1,0 +1,187 @@
+{
+  "title": "Sleep Tight, Bibi",
+  "lang": "en",
+  "voice": "af_heart+af_bella",
+  "speed": 1.02,
+  "lines": [
+    {
+      "bar": 5,
+      "bars": 2,
+      "text": "Sun goes down, the moon is bright",
+      "who": "mama"
+    },
+    {
+      "bar": 7,
+      "bars": 2,
+      "text": "Stars are twinkling, soft goodnight",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 9,
+      "bars": 2,
+      "text": "Pajamas on, cozy and warm",
+      "who": "papa"
+    },
+    {
+      "bar": 11,
+      "bars": 2,
+      "text": "Teddy hugs me, safe and warm",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 13,
+      "bars": 2,
+      "text": "Brush and bath are done today",
+      "who": "mama"
+    },
+    {
+      "bar": 15,
+      "bars": 2,
+      "text": "Close your eyes and dream away",
+      "who": "all"
+    },
+    {
+      "bar": 21,
+      "bars": 2,
+      "text": "Sleep, sleep, sleep tight tonight",
+      "who": "all"
+    },
+    {
+      "bar": 23,
+      "bars": 2,
+      "text": "Dream of stars, soft and bright",
+      "who": "all"
+    },
+    {
+      "bar": 25,
+      "bars": 2,
+      "text": "Rest your body, rest your mind",
+      "who": "all"
+    },
+    {
+      "bar": 27,
+      "bars": 2,
+      "text": "Sweetest dreams you will find",
+      "who": "all"
+    },
+    {
+      "bar": 29,
+      "bars": 2,
+      "text": "Sleep, sleep, grow strong and tall",
+      "who": "all"
+    },
+    {
+      "bar": 31,
+      "bars": 2,
+      "text": "Goodnight, goodnight, one and all",
+      "who": "all"
+    },
+    {
+      "bar": 37,
+      "bars": 2,
+      "text": "What shines in the night sky?",
+      "who": "mama"
+    },
+    {
+      "bar": 41,
+      "bars": 2,
+      "text": "Twinkling stars, up so high!",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 43,
+      "bars": 2,
+      "text": "Goodnight stars, sleep tight, friend!",
+      "who": "all"
+    },
+    {
+      "bar": 45,
+      "bars": 2,
+      "text": "Mama sings a lullaby",
+      "who": "all"
+    },
+    {
+      "bar": 47,
+      "bars": 2,
+      "text": "Papa waves and says goodnight",
+      "who": "mama"
+    },
+    {
+      "bar": 49,
+      "bars": 2,
+      "text": "Boni yawns and curls up small",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 51,
+      "bars": 2,
+      "text": "Quiet house, rest for all",
+      "who": "papa"
+    },
+    {
+      "bar": 53,
+      "bars": 2,
+      "text": "Breathe in slow and breathe out slow",
+      "who": "bibi",
+      "voice": "af_nicole"
+    },
+    {
+      "bar": 55,
+      "bars": 2,
+      "text": "Dreamland waits, off we go",
+      "who": "mama"
+    },
+    {
+      "bar": 61,
+      "bars": 2,
+      "text": "Sleep, sleep, sleep tight tonight",
+      "who": "all"
+    },
+    {
+      "bar": 63,
+      "bars": 2,
+      "text": "Dream of stars, soft and bright",
+      "who": "all"
+    },
+    {
+      "bar": 65,
+      "bars": 2,
+      "text": "Rest your body, rest your mind",
+      "who": "all"
+    },
+    {
+      "bar": 67,
+      "bars": 2,
+      "text": "Sweetest dreams you will find",
+      "who": "all"
+    },
+    {
+      "bar": 69,
+      "bars": 2,
+      "text": "Sleep, sleep, grow strong and tall",
+      "who": "all"
+    },
+    {
+      "bar": 71,
+      "bars": 2,
+      "text": "Goodnight, goodnight, one and all",
+      "who": "all"
+    },
+    {
+      "bar": 73,
+      "bars": 2,
+      "text": "Sleep tight, Bibi, dream sweet dreams",
+      "who": "all"
+    },
+    {
+      "bar": 75,
+      "bars": 2,
+      "text": "See you in the morning light",
+      "who": "all"
+    }
+  ]
+}

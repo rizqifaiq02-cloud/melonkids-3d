@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+kit/env.json
+**/frames/
+**/frames_h/
+**/stills/
+**/vo/
+**/check/
+**/rate/
+**/*.blend
+**/*.blend1
+**/final*.mp4
+**/music.wav
+**/sfx.wav
+**/voice.wav
