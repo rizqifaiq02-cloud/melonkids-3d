@@ -229,6 +229,7 @@ jobs:
           python3 kit/rater/rate_prep.py "$EP" episode_final.mp4
 
       - name: Upload 15-20 min finished episode and YouTube metadata
+        if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
           name: melonkids-daily-episode
