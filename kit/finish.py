@@ -246,8 +246,7 @@ def main():
     edit_path = os.path.join(story, "edit.json")
     beats_path = os.path.join(story, "beats.json")
     if os.path.exists(edit_path):
-        ed = json.load(open(edit_path, encoding="utf-8"))
-        W, H = int(ed["width"]), int(ed["height"])
+        W, H = first_im.size
     elif os.path.exists(beats_path) and json.load(open(beats_path, encoding="utf-8")).get("aspect") == "9:16":
         W, H = 1080, 1920
     else:
